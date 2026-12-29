@@ -1,4 +1,4 @@
-import { parse, serialize, type DefaultTreeAdapterMap } from "parse5";
+import { parse, parseFragment, serialize, type DefaultTreeAdapterMap } from "parse5";
 
 // Build an inert representation. Only trusted axe runs in the offline browser.
 const blocked = new Set(
@@ -34,12 +34,16 @@ export function snapshot(html: string) {
         return allowed.has(a.name) || a.name.startsWith("aria-");
       });
       prune(node, depth + 1);
+      if (node.tagName === "head") {
+        const policy = parseFragment(
+          `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">`,
+        ).childNodes[0];
+        policy.parentNode = node;
+        node.childNodes.unshift(policy);
+      }
       return true;
     });
   }
   prune(document, 0);
-  return serialize(document).replace(
-    "<head>",
-    `<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">`,
-  );
+  return serialize(document);
 }

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useLocale } from "../locales/useLocale.ts";
 import { classify, topics, type Topic } from "./model.ts";
 
-export function Advice({ guide, cart }: { guide: string[]; cart: boolean }) {
+export function Advice({ guide, compareFix }: { guide: string[]; compareFix?: () => void }) {
   const t = useLocale();
   const [topic, choose] = useState<Topic | null>("fix");
   return (
@@ -16,12 +16,17 @@ export function Advice({ guide, cart }: { guide: string[]; cart: boolean }) {
       </div>
       <div role="status">
         <p>{topic ? guide[topics.indexOf(topic) + 1] : t.uncertain}</p>
-        {topic === "fix" && cart && (
+        {topic === "fix" && compareFix && (
           <pre>
             <code>{'<button id="cart" aria-label="View cart">…</button>'}</code>
           </pre>
         )}
       </div>
+      {topic === "fix" && compareFix && (
+        <button className="apply" type="button" onClick={compareFix}>
+          {t.compareFix} ↑
+        </button>
+      )}
       <form
         onSubmit={(event) => {
           event.preventDefault();

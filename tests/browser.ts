@@ -70,7 +70,8 @@ try {
   await page.locator("#question").fill(en.question);
   await page.locator("#question").press("Enter");
   await page.getByText(en.guide["button-name"][3]).waitFor();
-  await button(en.after).click();
+  await button(en.fix).click();
+  await page.getByText(en.compareFix, { exact: false }).click();
   await page
     .locator(".diff")
     .getByText(/button-name/)

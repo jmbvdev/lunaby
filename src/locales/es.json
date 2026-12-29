@@ -18,6 +18,7 @@
   "sample": "Demo interactiva",
   "report": "Informe de auditoría",
   "original": "Antes",
+  "compareFix":"Ver el cambio en el segundo análisis",
   "after": "Tras el cambio",
   "issues": "Problemas",
   "passed": "Reglas superadas",

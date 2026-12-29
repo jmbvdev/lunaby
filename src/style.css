@@ -27,6 +27,11 @@ input::placeholder {
   color: var(--muted);
   opacity: 1;
 }
+.apply {
+  color: var(--purple);
+  padding-bottom: 14px;
+  text-align: left;
+}
 .dark {
   white-space: nowrap;
 }

@@ -139,6 +139,7 @@ export function App() {
       : undefined;
   function open() {
     setError(null);
+    input.current?.form?.reset();
     if (input.current) input.current.value = current?.url ?? "";
     dialog.current?.showModal();
   }
@@ -335,6 +336,10 @@ export function App() {
             report={current?.report ?? samples[stage]}
             previous={previous}
             sample={!current}
+            compareFix={() => {
+              setStage(1);
+              focusReport();
+            }}
             toggle={session.signedIn && current ? toggle : undefined}
             tracking={history.tracked
               .filter((item) => item.url === current?.url)

@@ -18,6 +18,7 @@
   "sample": "Interactive demo",
   "report": "Audit report",
   "original": "Before",
+  "compareFix":"See this fix in the second scan",
   "after": "After fix",
   "issues": "Issues",
   "passed": "Rules passed",

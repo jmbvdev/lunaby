@@ -7,10 +7,11 @@ type Props = {
   report: Data;
   previous?: Data;
   sample: boolean;
+  compareFix: () => void;
   tracking?: string[];
   toggle?: (rule: string) => void;
 };
-export function Report({ report, previous, sample, tracking, toggle }: Props) {
+export function Report({ report, previous, sample, compareFix, tracking, toggle }: Props) {
   const t = useLocale();
   const [selected, select] = useState("");
   const finding = report.findings.find((f) => f.rule === selected) ?? report.findings[0];
@@ -95,7 +96,10 @@ export function Report({ report, previous, sample, tracking, toggle }: Props) {
                 </details>
               </div>
             ))}
-            <Advice guide={guide(finding)} cart={sample && finding.rule === "button-name"} />
+            <Advice
+              guide={guide(finding)}
+              compareFix={sample && finding.rule === "button-name" ? compareFix : undefined}
+            />
             <a href={finding.help} target="_blank" rel="noreferrer">
               {t.docs} ↗
             </a>

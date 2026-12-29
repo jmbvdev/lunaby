@@ -42,6 +42,7 @@ test("removes active content, navigation and form values and bounds DOM work", (
     '<meta http-equiv="refresh"><iframe></iframe><script>alert()</script><input value="private"><img src="url" onerror="bad"><svg></svg>',
   );
   assert.doesNotMatch(html, /refresh|iframe|script|private|url|onerror|svg/);
+  assert.match(snapshot('<head id="special"><title>test</title></head>'), /default-src 'none'/);
   assert.match(html, /default-src 'none'/);
   assert.throws(() => snapshot("<p>".repeat(3000)));
   assert.throws(() => snapshot("<div>".repeat(70)));
