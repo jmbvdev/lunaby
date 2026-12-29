@@ -75,7 +75,19 @@ fieldset {
     radial-gradient(1px 1px at 40% 15%, #f7d8ff, transparent);
   background-size: 317px 293px;
   opacity: 0.65;
-  mask-image: linear-gradient(transparent 8%, black 42%, black 74%, transparent 90%);
+}
+.sky:before {
+  /* Keep the star field outside the text column. */
+  mask-image:
+    linear-gradient(transparent 8%, black 42%, black 74%, transparent 90%),
+    linear-gradient(
+      90deg,
+      black,
+      transparent max(0%, 50% - 300px),
+      transparent min(100%, 50% + 300px),
+      black
+    );
+  mask-composite: intersect;
 }
 .sky:after {
   background:
