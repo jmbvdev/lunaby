@@ -17,7 +17,7 @@ export class Jobs {
     const entry = this.entries.get(id);
     if (entry?.owner === owner && entry.expires > Date.now()) return entry.job;
   }
-  submit(owner: string, input: Submission): Ticket | string {
+  submit(owner: string, input: Submission, actor = owner): Ticket | string {
     let url: string;
     try {
       if (input.authorized !== true || typeof input.fresh !== "boolean") return "invalid";
@@ -25,7 +25,7 @@ export class Jobs {
     } catch {
       return "invalid";
     }
-    for (const [id, entry] of this.entries) {
+    for (const [id, entry] of [...this.entries].reverse()) {
       if (entry.expires < Date.now()) {
         this.entries.delete(id);
         continue;
@@ -37,7 +37,7 @@ export class Jobs {
       )
         return { id, cached: true };
     }
-    const slot = this.budget.reserve(owner);
+    const slot = this.budget.reserve(actor);
     if (typeof slot === "string") return slot;
     const { id } = slot;
     const entry: Entry = { owner, url, expires: Date.now() + 300000, job: { state: "running" } };

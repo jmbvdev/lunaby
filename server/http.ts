@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import { createServer, type IncomingMessage } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname } from "node:path";
@@ -71,9 +72,12 @@ export function app(
       }
       const token = req.headers.cookie?.match(/(?:^|; *)lunaby=([a-f0-9]{64})/)?.[1] ?? "";
       const user = auth?.user(token);
-      const owner = user ?? budget.anonymous(req.socket.remoteAddress ?? "unknown");
+      const guest = req.headers.cookie?.match(/(?:^|; *)visitor=([a-f0-9]{64})/)?.[1];
+      const identity = guest ?? randomBytes(32).toString("hex");
+      const owner = user ?? `guest:${identity}`;
       if (path === "/api/session" && !post) return send(200, { enabled: !!auth, signedIn: !!user });
       if (auth && path === "/api/login" && post) {
+        if (!budget.allow("login", 20)) return send(429, "capacity");
         const login = await auth.login();
         cookie(login.id, 300);
         return send(200, { url: login.url });
@@ -93,7 +97,16 @@ export function app(
         return send(200, true);
       }
       if (path === "/api/audits" && post) {
-        const ticket = jobs.submit(owner, (await body(req)) as Submission);
+        if (!user && !guest)
+          res.setHeader(
+            "Set-Cookie",
+            `visitor=${identity}; HttpOnly; SameSite=Strict; Path=/; Max-Age=1800`,
+          );
+        const ticket = jobs.submit(
+          owner,
+          (await body(req)) as Submission,
+          user ?? budget.anonymous(req.socket.remoteAddress ?? "unknown"),
+        );
         if (typeof ticket === "string") return send(ticket === "invalid" ? 400 : 429, ticket);
         return send(202, ticket);
       }
@@ -102,6 +115,7 @@ export function app(
         return job ? send(200, job) : send(404, "expired");
       }
       if (!user || !auth) return send(401, "login");
+      if (!budget.allow("projects", 40)) return send(429, "capacity");
       if (path === "/api/history" && !post) return send(200, await auth.history(user));
       if (path === "/api/track" && post) {
         const { id, rule, active } = await body(req);

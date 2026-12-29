@@ -31,7 +31,7 @@ export function projects(pool: pg.Pool) {
     history: (owner: string): Promise<History> =>
       scoped(owner, async (client) => {
         const audits = await client.query(
-          "select id,url,created,report from lunaby.audits order by created desc limit 20",
+          "select id,url,created,report from lunaby.audits order by created desc limit 8",
         );
         const tracked = await client.query("select url,rule from lunaby.tracked limit 500");
         return { audits: audits.rows, tracked: tracked.rows };

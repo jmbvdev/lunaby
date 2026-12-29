@@ -1,7 +1,25 @@
 import axe from "axe-core";
 import { chromium, type Page } from "playwright";
 import { impacts, type Finding, type Report } from "../../domain/audit.ts";
-import { snapshot } from "./snapshot.ts";
+import { Worker } from "node:worker_threads";
+function prepare(html: string) {
+  return new Promise<string>((resolve, reject) => {
+    const worker = new Worker(new URL("./parse.ts", import.meta.url), {
+      workerData: html,
+      resourceLimits: { maxOldGenerationSizeMb: 64 },
+    });
+    const timer = setTimeout(() => {
+      void worker.terminate();
+      reject(Error("Parse timeout"));
+    }, 2000);
+    worker.once("error", reject);
+    worker.once("message", resolve);
+    worker.once("exit", () => {
+      clearTimeout(timer);
+      reject(Error("Parser stopped"));
+    });
+  });
+}
 
 export function launch() {
   return chromium.launch({ channel: "chrome", chromiumSandbox: true, timeout: 10000 });
@@ -39,7 +57,7 @@ export async function inspect(page: Page): Promise<Report> {
 }
 
 export async function analyze(html: string) {
-  const content = snapshot(html);
+  const content = await prepare(html);
   const browser = await launch();
   const timeout = setTimeout(() => void browser.close().catch(() => {}), 15000);
   try {

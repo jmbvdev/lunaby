@@ -49,7 +49,11 @@ test("job ownership, deduplication, fresh run and fail-closed persistence", asyn
   assert.ok(typeof guest === "object");
   await setImmediate();
   assert.deepEqual(jobs.submit("guest:a", input), { ...guest, cached: true });
-  assert.notDeepEqual(jobs.submit("guest:a", { ...input, fresh: true }), guest);
+  const latest = jobs.submit("guest:a", { ...input, fresh: true });
+  assert.ok(typeof latest === "object");
+  assert.notEqual(latest.id, guest.id);
+  await setImmediate();
+  assert.deepEqual(jobs.submit("guest:a", input), { ...latest, cached: true });
   await setImmediate();
   budget.close();
 });
@@ -79,7 +83,9 @@ test("HTTP requires same origin, returns a ticket and serves the completed repor
   });
   assert.equal(res.status, 202);
   const ticket = (await res.json()) as { id: string };
-  const result = await fetch(`${url}/${ticket.id}`);
+  assert.equal((await fetch(`${url}/${ticket.id}`)).status, 404);
+  const cookie = res.headers.get("set-cookie")?.split(";")[0] ?? "";
+  const result = await fetch(`${url}/${ticket.id}`, { headers: { cookie } });
   assert.equal(((await result.json()) as { state: string }).state, "done");
   assert.equal((await fetch(`${origin}/api/history`)).status, 401);
 });
