@@ -1,0 +1,93 @@
+{
+  "version": "4.14.1",
+  "findings": [
+    {
+      "rule": "button-name",
+      "impact": "critical",
+      "title": "Buttons must have discernible text",
+      "help": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI",
+      "tags": [
+        "wcag412"
+      ],
+      "count": 1,
+      "elements": [
+        {
+          "selector": "#cart",
+          "html": "<button id=\"cart\"><span aria-hidden=\"true\">🛒</span></button>",
+          "reason": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  Element's default sema"
+        }
+      ]
+    },
+    {
+      "rule": "image-alt",
+      "impact": "critical",
+      "title": "Images must have alternative text",
+      "help": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI",
+      "tags": [
+        "wcag111"
+      ],
+      "count": 1,
+      "elements": [
+        {
+          "selector": "#lamp",
+          "html": "<img id=\"lamp\" width=\"72\" height=\"72\" src=\"about:blank\">",
+          "reason": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+        }
+      ]
+    },
+    {
+      "rule": "label",
+      "impact": "critical",
+      "title": "Form elements must have labels",
+      "help": "https://dequeuniversity.com/rules/axe/4.14/label?application=axeAPI",
+      "tags": [
+        "wcag412"
+      ],
+      "count": 1,
+      "elements": [
+        {
+          "selector": "#email",
+          "html": "<input type=\"email\" id=\"email\">",
+          "reason": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with"
+        }
+      ]
+    },
+    {
+      "rule": "color-contrast",
+      "impact": "serious",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "help": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+      "tags": [
+        "wcag143"
+      ],
+      "count": 1,
+      "elements": [
+        {
+          "selector": "p",
+          "html": "<p class=\"price\">$42.00</p>",
+          "reason": "Fix any of the following:\n  Element has insufficient color contrast of 2.32 (foreground color: #aaaaaa, background color: #ffffff, font size: 13.5pt (18px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ]
+    },
+    {
+      "rule": "link-name",
+      "impact": "serious",
+      "title": "Links must have discernible text",
+      "help": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+      "tags": [
+        "wcag244",
+        "wcag412"
+      ],
+      "count": 1,
+      "elements": [
+        {
+          "selector": "#contact",
+          "html": "<a href=\"#\" id=\"contact\"><span aria-hidden=\"true\">✉</span></a>",
+          "reason": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+        }
+      ]
+    }
+  ],
+  "passed": 11,
+  "review": 0
+}

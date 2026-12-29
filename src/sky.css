@@ -1,0 +1,222 @@
+:root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --base: #040307;
+  --ink: #f7f5ff;
+  --muted: #c0bbd0;
+  --card: #0c0a12;
+  --surface: #161320;
+  --soft: #241945;
+  --purple: #c7afff;
+  --line: #312b3f;
+  --negative: #ff97af;
+  --positive: #73dfc1;
+  --focus: #ffcd62;
+}
+body {
+  overflow-x: clip;
+}
+fieldset {
+  border: 0;
+  margin: 0;
+}
+.theme {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  border-radius: 50%;
+}
+.theme:hover {
+  background: var(--surface);
+}
+.brand img {
+  filter: drop-shadow(0 0 8px #af83ff66);
+}
+.github {
+  border-radius: 100px;
+  background: linear-gradient(white, #dcdbe2);
+  color: #171420;
+  box-shadow:
+    0 0 0 3px #ffffff20,
+    inset 0 1px 5px white;
+  padding-inline: 22px;
+}
+.hero {
+  isolation: isolate;
+  position: relative;
+  text-align: center;
+  padding: clamp(72px, 8vw, 130px) 0 clamp(175px, 17vw, 310px);
+}
+.sky {
+  position: absolute;
+  inset: -170px 50% 0 auto;
+  transform: translateX(50%);
+  width: 100vw;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(
+    var(--base) 19%,
+    #100923 35%,
+    #331467 61%,
+    #602bb2 76%,
+    #ac73f6 88%,
+    #040307 99%
+  );
+}
+.sky:before,
+.sky:after {
+  position: absolute;
+  content: "";
+  inset: 0;
+  background-image:
+    radial-gradient(1.3px 1.3px at 12% 39%, #ecdeff, transparent),
+    radial-gradient(1px 1px at 57% 63%, white, transparent),
+    radial-gradient(1.6px 1.6px at 85% 43%, #eee5ff, transparent),
+    radial-gradient(1px 1px at 40% 15%, #f7d8ff, transparent);
+  background-size: 317px 293px;
+  opacity: 0.65;
+  mask-image: linear-gradient(transparent 8%, black 42%, black 74%, transparent 90%);
+}
+.sky:after {
+  background:
+    linear-gradient(90deg, transparent 49%, #dfcbff20 50%, transparent 51%),
+    linear-gradient(transparent 49%, #dfcbff20 50%, transparent 51%);
+  background-size: 112px 112px;
+  mask-image: radial-gradient(ellipse at 50% 44%, transparent 13%, black 36%, transparent 63%);
+  z-index: -1;
+  opacity: 0.4;
+}
+.horizon {
+  position: absolute;
+  top: 82%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max(155%, 1200px);
+  height: 90%;
+  border-radius: 50% 50% 0 0;
+  border-top: 1.5px solid #e6cdff;
+  background: var(--base);
+  box-shadow:
+    0 -4px 22px #efd6ff70,
+    0 -30px 85px #ad6dff9c,
+    inset 0 12px 32px #c099ffad,
+    inset 0 35px 52px #6429bd7a;
+}
+.sky .horizon:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 1%, var(--base) 16%);
+}
+.hero h1 {
+  font-size: clamp(62px, 6.1vw, 94px);
+  line-height: 1.04;
+  font-weight: 610;
+  letter-spacing: -0.054em;
+  color: #fcf9ff;
+  text-wrap: balance;
+}
+.hero p {
+  font-size: clamp(17px, 1.35vw, 21px);
+  line-height: 1.55;
+  max-width: 570px;
+  margin: 24px auto 34px;
+  text-wrap: balance;
+  color: #eee9ff;
+}
+.hero .actions {
+  justify-content: center;
+  gap: 18px;
+}
+.hero button {
+  min-width: 174px;
+  padding: 14px 26px;
+  border-radius: 50px;
+  color: white;
+  font-weight: 680;
+  transition: box-shadow 0.16s;
+}
+.hero .primary {
+  background: linear-gradient(#8643cd, #571c99);
+  border-color: #d6a5ffa6;
+  box-shadow:
+    inset 0 1px 8px #e2bcff69,
+    0 0 26px #a24cff59;
+}
+.hero .outline {
+  background: #20064452;
+  border-color: #ebe3ffbc;
+}
+.hero button:hover {
+  box-shadow:
+    0 0 25px #dbb8ff6e,
+    inset 0 0 10px #d7bcff99;
+}
+[data-theme="light"] .hero h1,
+[data-theme="light"] .hero p {
+  color: var(--ink);
+}
+[data-theme="light"] .sky {
+  background: linear-gradient(
+    var(--base) 20%,
+    #f0eaff 45%,
+    #d3befd 72%,
+    #a87be8 86%,
+    var(--base) 99%
+  );
+}
+[data-theme="light"] .outline {
+  background: #ffffffba;
+  color: var(--ink);
+  border-color: #7e63b6;
+}
+[data-theme="light"] .horizon {
+  box-shadow:
+    0 -10px 38px #f6eaffc4,
+    inset 0 18px 30px #ad8ceaa6;
+}
+#how article {
+  padding: 26px 26px 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 15% 130%, var(--soft), transparent 74%), var(--card);
+}
+#how h2 {
+  text-align: center;
+}
+dialog {
+  background: var(--card);
+}
+@media (max-width: 740px) {
+  .hero {
+    padding: 70px 0 155px;
+  }
+  .hero h1 {
+    font-size: clamp(38px, 11vw, 65px);
+  }
+  .hero p {
+    font-size: 16px;
+    max-width: 440px;
+    margin: 20px auto 26px;
+  }
+  .hero .actions {
+    gap: 10px;
+  }
+  .hero button {
+    min-width: 0;
+    padding: 12px 16px;
+  }
+  .horizon {
+    top: 83%;
+    width: 180%;
+    height: 72%;
+  }
+  nav .theme {
+    min-width: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero button {
+    transition: none;
+  }
+}

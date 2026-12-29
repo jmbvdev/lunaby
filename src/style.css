@@ -1,0 +1,315 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    16px / 1.55 "Manrope Variable",
+    Arial,
+    sans-serif;
+  color: var(--ink);
+  background: var(--base);
+  --base: #fbfaff;
+  --card: white;
+  --surface: #f4f2ff;
+  --negative: #ac2342;
+  --positive: #176757;
+  --focus: #1853d5;
+  --purple: #5638ce;
+  --line: #e3dfef;
+  --soft: #f1eeff;
+  --ink: #221d38;
+  --muted: #59556e;
+}
+input {
+  background: var(--card);
+}
+input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.apply {
+  color: var(--purple);
+  padding-bottom: 14px;
+  text-align: left;
+}
+.dark {
+  white-space: nowrap;
+}
+body,
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+a,
+button {
+  color: inherit;
+  font: inherit;
+  font-weight: 750;
+  text-decoration: none;
+}
+button,
+summary {
+  cursor: pointer;
+}
+button {
+  border: none;
+  background: none;
+  padding: 0;
+  min-height: 40px;
+}
+button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+a:hover,
+summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+button:hover {
+  color: var(--purple);
+}
+:focus-visible,
+.report:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+.skip {
+  position: absolute;
+  top: -200px;
+  left: 1rem;
+  background: var(--card);
+  padding: 10px;
+  z-index: 2;
+}
+.skip:focus {
+  top: 12px;
+}
+.wrap {
+  width: min(1136px, 90%);
+  margin: auto;
+}
+header {
+  position: relative;
+  z-index: 1;
+}
+header .wrap,
+nav,
+.brand,
+.actions,
+.switch,
+.bar,
+.identity,
+.metrics,
+.metrics div,
+.rule,
+.topics,
+.ask,
+footer.wrap {
+  display: flex;
+  align-items: center;
+}
+header .wrap,
+.bar,
+footer.wrap {
+  justify-content: space-between;
+}
+header .wrap {
+  min-height: 84px;
+  gap: 14px;
+}
+.brand {
+  font-size: 27px;
+  font-weight: 850;
+  letter-spacing: -1.55px;
+  gap: 9px;
+}
+nav {
+  gap: 32px;
+  font-size: 14px;
+}
+.switch {
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 4px;
+  gap: 3px;
+  width: fit-content;
+}
+.switch button {
+  font-size: 14px;
+  min-height: 37px;
+  padding: 5px 16px;
+  color: var(--muted);
+  border-radius: 9px;
+}
+nav .switch button {
+  min-height: 30px;
+  font-size: 12px;
+  padding: 3px 9px;
+}
+.switch button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--card);
+  box-shadow: 0 1px 5px #221b3a24;
+}
+.github,
+.outline,
+.primary,
+.dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px 22px;
+  line-height: 1.55;
+  background: var(--card);
+}
+.github,
+.dark {
+  padding: 9px 16px;
+  border-radius: 10px;
+}
+.primary,
+.dark {
+  background: #251d43;
+  color: white;
+  border-color: transparent;
+}
+.primary {
+  background: #5730c0;
+  box-shadow: 0 3px 0 #382299;
+}
+.primary:hover,
+.dark:hover {
+  background: #4024ab;
+  color: white;
+}
+.outline:hover,
+.github:hover {
+  border-color: var(--purple);
+  text-decoration: none;
+}
+.actions {
+  gap: 13px;
+  flex-wrap: wrap;
+}
+.actions span {
+  font-size: 21px;
+  line-height: 1;
+}
+#how {
+  padding: 88px 0;
+}
+#how h2 {
+  font-size: 38px;
+  margin-bottom: 36px;
+}
+#how > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+#how b {
+  color: var(--purple);
+}
+footer.wrap {
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+dialog {
+  width: min(92%, 520px);
+  border: 0;
+  border-radius: 22px;
+  padding: 30px;
+  color: inherit;
+}
+dialog::backdrop {
+  background: #211d3680;
+}
+dialog .bar {
+  margin-bottom: 20px;
+}
+dialog .bar button {
+  font-size: 26px;
+  min-width: 40px;
+}
+.consent {
+  display: flex;
+  gap: 12px;
+  align-items: start;
+  margin-bottom: 20px;
+}
+.consent input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  accent-color: var(--purple);
+}
+[role="alert"] {
+  padding: 16px;
+  background: #fff0f2;
+  color: #8c1732;
+}
+@media (max-width: 900px) {
+  nav {
+    gap: 14px;
+  }
+  .actions button {
+    font-size: 14px;
+    padding: 12px 14px;
+  }
+}
+@media (max-width: 740px) {
+  #how > div {
+    display: block;
+  }
+  header .wrap {
+    min-height: 72px;
+  }
+  .brand {
+    font-size: 23px;
+    gap: 5px;
+  }
+  .brand img {
+    width: 30px;
+    height: 30px;
+  }
+  nav > a:first-child {
+    display: none;
+  }
+  nav {
+    gap: 10px;
+  }
+  nav .dark,
+  .github {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+  .actions {
+    justify-content: center;
+    gap: 10px;
+  }
+  .actions button {
+    gap: 6px;
+  }
+}
+@media (max-width: 440px) {
+  nav .github {
+    display: none;
+  }
+  header .wrap {
+    flex-wrap: wrap;
+    padding: 12px 0;
+  }
+  nav {
+    flex-wrap: wrap;
+  }
+  dialog {
+    padding: 20px;
+  }
+}
