@@ -20,9 +20,19 @@ export function snapshot(html: string) {
       if (--remaining < 0) throw new Error("Page too complex");
       if (!("tagName" in node))
         return node.nodeName === "#text" || node.nodeName === "#documentType";
-      if (blocked.has(node.tagName) || node.namespaceURI !== "http://www.w3.org/1999/xhtml")
+      const svg = node.namespaceURI === "http://www.w3.org/2000/svg";
+      if (svg) {
+        // Keep the accessible name and outer geometry, never links, scripts or embedded documents.
+        if (!["svg", "g", "title", "desc", "text"].includes(node.tagName)) return false;
+      } else if (blocked.has(node.tagName) || node.namespaceURI !== "http://www.w3.org/1999/xhtml")
         return false;
+      const type = node.attrs.find((a) => a.name === "type")?.value.toLowerCase();
+      const namedButton =
+        node.tagName === "input" && ["submit", "reset", "button"].includes(type ?? "");
+      if (node.tagName === "textarea") node.childNodes = [];
       node.attrs = node.attrs.filter((a) => {
+        if (a.name === "value") return namedButton;
+        if (svg && a.name === "viewBox") return true;
         if (a.name === "href" && node.tagName === "a") {
           a.value = "#";
           return true;

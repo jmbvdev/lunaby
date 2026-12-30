@@ -3,7 +3,7 @@ import { analyze } from "../server/scanner/analyze.ts";
 
 for (const stage of ["before", "after"]) {
   const html = await readFile(`public/samples/${stage}.html`, "utf8");
-  const report = await analyze(html);
+  const report = await analyze(html, true);
   console.log(
     stage,
     report.version,
