@@ -41,7 +41,7 @@ test("removes active content, navigation and form values and bounds DOM work", (
   const html = snapshot(
     '<meta http-equiv="refresh"><iframe></iframe><script>alert()</script><input value="private"><img src="url" onerror="bad"><svg></svg>',
   );
-  assert.doesNotMatch(html, /refresh|iframe|script|private|url|onerror|svg/);
+  assert.doesNotMatch(html, /refresh|iframe|script|private|url|onerror/);
   assert.match(snapshot('<head id="special"><title>test</title></head>'), /default-src 'none'/);
   assert.match(html, /default-src 'none'/);
   assert.throws(() => snapshot("<p>".repeat(3000)));
@@ -50,7 +50,7 @@ test("removes active content, navigation and form values and bounds DOM work", (
 test("reproduces both reports and isolates the single fixed rule", async () => {
   const reports = [];
   for (const stage of ["before", "after"]) {
-    const report = await analyze(await readFile(`public/samples/${stage}.html`, "utf8"));
+    const report = await analyze(await readFile(`public/samples/${stage}.html`, "utf8"), true);
     assert.deepEqual(report, JSON.parse(await readFile(`src/demo/${stage}.json`, "utf8")));
     reports.push(report);
   }

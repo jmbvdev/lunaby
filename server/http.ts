@@ -61,9 +61,12 @@ export function app(
       const url = new URL(req.url ?? "/", origin);
       const path = url.pathname;
       if (!post && !path.startsWith("/api/")) {
-        const file = path === "/" ? "/index.html" : path;
+        const file = path === "/" || path === "/es/" ? `${path}index.html` : path;
         const type = mime[extname(file)];
-        if (!type || !/^\/(index\.html|[a-z-]+\.svg|(?:assets|samples)\/[\w.-]+)$/.test(file))
+        if (
+          !type ||
+          !/^\/((?:es\/)?index\.html|[a-z-]+\.svg|(?:assets|samples)\/[\w.-]+)$/.test(file)
+        )
           return send(404, "missing");
         const content = await readFile(`dist${file}`).catch(() => null);
         if (!content) return send(404, "missing");
@@ -71,11 +74,13 @@ export function app(
         return res.end(content);
       }
       const token = req.headers.cookie?.match(/(?:^|; *)lunaby=([a-f0-9]{64})/)?.[1] ?? "";
-      const user = auth?.user(token);
+      const session = auth?.user(token);
+      const user = session?.user;
       const guest = req.headers.cookie?.match(/(?:^|; *)visitor=([a-f0-9]{64})/)?.[1];
       const identity = guest ?? randomBytes(32).toString("hex");
       const owner = user ?? `guest:${identity}`;
-      if (path === "/api/session" && !post) return send(200, { enabled: !!auth, signedIn: !!user });
+      if (path === "/api/session" && !post)
+        return send(200, { enabled: !!auth, signedIn: !!user, marker: session?.marker ?? "" });
       if (auth && path === "/api/login" && post) {
         if (!budget.allow("login", 20)) return send(429, "capacity");
         const login = await auth.login();
@@ -91,6 +96,9 @@ export function app(
           return redirect("/?login=failed");
         }
       }
+      // A stale tab must never switch identities or spend a guest slot silently.
+      if ((req.headers["x-lunaby-session"] ?? "") !== (session?.marker ?? ""))
+        return send(401, "login");
       if (auth && path === "/api/logout" && post) {
         cookie("", 0);
         await auth.logout(token);
@@ -110,13 +118,23 @@ export function app(
         if (typeof ticket === "string") return send(ticket === "invalid" ? 400 : 429, ticket);
         return send(202, ticket);
       }
+      if (post && path === "/api/cancel") {
+        const { id } = await body(req);
+        if (typeof id !== "string") return send(400, "invalid");
+        return send(200, jobs.cancel(owner, id));
+      }
       if (path.startsWith("/api/audits/") && !post) {
         const job = jobs.read(owner, path.slice(12));
         return job ? send(200, job) : send(404, "expired");
       }
       if (!user || !auth) return send(401, "login");
       if (!budget.allow("projects", 40)) return send(429, "capacity");
-      if (path === "/api/history" && !post) return send(200, await auth.history(user));
+      if (path === "/api/history" && !post) {
+        const before = url.searchParams.get("before");
+        if (before && !/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(before))
+          return send(400, "invalid");
+        return send(200, await auth.history(user, before || undefined));
+      }
       if (path === "/api/track" && post) {
         const { id, rule, active } = await body(req);
         if (

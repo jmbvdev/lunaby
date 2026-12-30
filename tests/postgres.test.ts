@@ -39,6 +39,20 @@ test("dedicated CI database enforces ownership even when queries omit owner", {
     assert.equal(await store.track(b, id, "button-name", false), false);
     assert.deepEqual(await store.history(b), { audits: [], tracked: [] });
     assert.equal((await store.history(a)).tracked.length, 1);
+    for (let i = 0; i < 9; i++)
+      await store.save(a, {
+        id: randomUUID(),
+        url: "https://example.org/",
+        created: "2001-01-01T10:00:00Z",
+        report,
+      });
+    const first = await store.history(a);
+    assert.ok(first.next);
+    const second = await store.history(a, first.next);
+    assert.equal(first.audits.length, 8);
+    assert.equal(second.audits.length, 2);
+    assert.equal(new Set([...first.audits, ...second.audits].map((a) => a.id)).size, 10);
+    assert.deepEqual(await store.history(b, first.next), { audits: [], tracked: [] });
     assert.equal((await pool.query("select * from lunaby.audits")).rowCount, 0);
     await assert.rejects(
       pool.query("insert into lunaby.tracked values($1,'url','rule')", [b]),

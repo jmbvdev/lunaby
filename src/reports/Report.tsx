@@ -1,5 +1,7 @@
+import { Comparison } from "./Comparison.tsx";
+import { ManualReview } from "./ManualReview.tsx";
 import { useState } from "react";
-import { compare, type Finding, type Report as Data } from "../../domain/audit.ts";
+import type { Finding, Report as Data } from "../../domain/audit.ts";
 import { Advice } from "../assistant/Advice.tsx";
 import { useLocale } from "../locales/useLocale.ts";
 
@@ -17,27 +19,16 @@ export function Report({ report, previous, sample, compareFix, tracking, toggle 
   const finding = report.findings.find((f) => f.rule === selected) ?? report.findings[0];
   const guide = (f: Finding) =>
     Object.hasOwn(t.guide, f.rule) ? t.guide[f.rule as keyof typeof t.guide] : t.guide.other;
-  const title = (f: Finding) => guide(f)[0] || f.title;
-  const diff = previous && compare(previous, report);
+  const title = (f: Finding) =>
+    guide(f)[0] || t.manualNames[f.rule as keyof typeof t.manualNames] || f.rule;
   const tracked = tracking?.includes(finding?.rule);
   return (
     <>
-      {diff && (
-        <div className="diff" role="status">
-          <strong>{t.compare}</strong> · {t.cleared} {diff.cleared.length} {diff.cleared.join(", ")}{" "}
-          · {t.newIssues} {diff.added.length} {diff.added.join(", ")} · {t.still}{" "}
-          {diff.recurring.length}
-          {sample && (
-            <pre>
-              <code>+ aria-label="View cart"</code>
-            </pre>
-          )}
-        </div>
-      )}
+      {previous && <Comparison previous={previous} report={report} sample={sample} />}
       <div className="metrics">
         {[
-          [t.issues, report.findings.length],
-          [t.passed, report.passed],
+          [report.findings.length === 1 ? t.issue : t.issues, report.findings.length],
+          [report.passed === 1 ? t.onePass : t.passed, report.passed],
           [t.review, report.review],
         ].map(([label, count]) => (
           <div key={label}>
@@ -46,6 +37,7 @@ export function Report({ report, previous, sample, compareFix, tracking, toggle 
           </div>
         ))}
       </div>
+      {!!report.manual?.length && <ManualReview items={report.manual} />}
       {finding ? (
         <div className="inspector">
           <div className="list">
@@ -78,6 +70,7 @@ export function Report({ report, previous, sample, compareFix, tracking, toggle 
             </div>
             <h3>{title(finding)}</h3>
             <p>{guide(finding)[1]}</p>
+            {!sample && finding.positions && <p>{t.limitedEvidence}</p>}
             <h4>
               {t.evidence} · {finding.elements.length}/{finding.count}
             </h4>
@@ -92,7 +85,9 @@ export function Report({ report, previous, sample, compareFix, tracking, toggle 
                 </pre>
                 <details>
                   <summary>{t.details}</summary>
-                  <p lang="en">{element.reason}</p>
+                  <p lang="en">
+                    {finding.title} · {element.reason}
+                  </p>
                 </details>
               </div>
             ))}

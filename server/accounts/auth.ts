@@ -38,7 +38,7 @@ export function accounts(origin: string) {
   const pending = new Map<string, { expires: number; auth: ReturnType<typeof client> }>();
   const sessions = new Map<
     string,
-    { expires: number; user: string; auth: ReturnType<typeof client> }
+    { expires: number; user: string; marker: string; auth: ReturnType<typeof client> }
   >();
   let day = "",
     starts = 0;
@@ -46,7 +46,8 @@ export function accounts(origin: string) {
     ...projects(pool),
     user(id: string) {
       const session = sessions.get(id);
-      if (session && session.expires > Date.now()) return session.user;
+      if (session && session.expires > Date.now())
+        return { user: session.user, marker: session.marker };
       sessions.delete(id);
     },
     async login() {
@@ -78,6 +79,7 @@ export function accounts(origin: string) {
       sessions.set(token, {
         auth: item.auth,
         user: data.user.id,
+        marker: nonce(),
         expires: Date.now() + Math.min(data.session.expires_in, 3300) * 1000,
       });
       return token;

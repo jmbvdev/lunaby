@@ -10,6 +10,9 @@
         "wcag111"
       ],
       "count": 1,
+      "positions": [
+        "1.2.1.4"
+      ],
       "elements": [
         {
           "selector": "#lamp",
@@ -27,6 +30,9 @@
         "wcag412"
       ],
       "count": 1,
+      "positions": [
+        "1.2.1.7"
+      ],
       "elements": [
         {
           "selector": "#email",
@@ -44,6 +50,9 @@
         "wcag143"
       ],
       "count": 1,
+      "positions": [
+        "1.2.1.5"
+      ],
       "elements": [
         {
           "selector": "p",
@@ -62,6 +71,9 @@
         "wcag412"
       ],
       "count": 1,
+      "positions": [
+        "1.2.1.9"
+      ],
       "elements": [
         {
           "selector": "#contact",
@@ -72,5 +84,27 @@
     }
   ],
   "passed": 16,
-  "review": 1
+  "review": 1,
+  "manual": [
+    {
+      "rule": "label-content-name-mismatch",
+      "impact": "serious",
+      "title": "Elements must have their visible text as part of their accessible name",
+      "help": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+      "tags": [
+        "wcag253"
+      ],
+      "count": 1,
+      "positions": [
+        "1.2.1.2"
+      ],
+      "elements": [
+        {
+          "selector": "#cart",
+          "html": "<button id=\"cart\" aria-label=\"View cart\"><span aria-hidden=\"true\">🛒</span></button>",
+          "reason": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
+        }
+      ]
+    }
+  ]
 }

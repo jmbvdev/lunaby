@@ -318,3 +318,42 @@ input {
     flex: 1 1 140px;
   }
 }
+.diff ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+}
+.diff h4 {
+  margin-top: 14px;
+}
+.manual {
+  padding: 18px clamp(20px, 3vw, 32px);
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+}
+.manual h3 {
+  margin: 0 0 6px;
+  font-size: 19px;
+}
+.manual p {
+  color: var(--muted);
+  max-width: 70ch;
+  margin: 6px 0 12px;
+}
+.manual summary {
+  padding: 8px 0;
+}
+.manual a {
+  text-decoration: underline;
+}
+:root:not([data-theme="light"]) .diff {
+  background: #0b2625;
+  color: #a2e8ce;
+}
+:root:not([data-theme="light"]) .diff pre {
+  background: #103631;
+  color: #bcf9e3;
+}

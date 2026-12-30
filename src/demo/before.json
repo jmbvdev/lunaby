@@ -10,6 +10,9 @@
         "wcag412"
       ],
       "count": 1,
+      "positions": [
+        "1.2.1.2"
+      ],
       "elements": [
         {
           "selector": "#cart",
@@ -27,6 +30,9 @@
         "wcag111"
       ],
       "count": 1,
+      "positions": [
+        "1.2.1.4"
+      ],
       "elements": [
         {
           "selector": "#lamp",
@@ -44,6 +50,9 @@
         "wcag412"
       ],
       "count": 1,
+      "positions": [
+        "1.2.1.7"
+      ],
       "elements": [
         {
           "selector": "#email",
@@ -61,6 +70,9 @@
         "wcag143"
       ],
       "count": 1,
+      "positions": [
+        "1.2.1.5"
+      ],
       "elements": [
         {
           "selector": "p",
@@ -79,6 +91,9 @@
         "wcag412"
       ],
       "count": 1,
+      "positions": [
+        "1.2.1.9"
+      ],
       "elements": [
         {
           "selector": "#contact",
@@ -89,5 +104,6 @@
     }
   ],
   "passed": 11,
-  "review": 0
+  "review": 0,
+  "manual": []
 }
