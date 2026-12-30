@@ -2,11 +2,13 @@ export const repo = "https://github.com/jmbvdev/lunaby";
 export const demo = import.meta.env.MODE === "demo";
 const spanishPath = /\/es\/(index\.html)?$/.test(location.pathname);
 export const appRoot = new URL(spanishPath ? "../" : "./", location.href);
-export function syncLocation(language: "en" | "es", title: string, description: string) {
-  if (!demo) return;
+// Resolve the icon once, before the first locale change can move the page to /es/.
+if (demo)
   document
     .querySelector('link[rel="icon"]')
     ?.setAttribute("href", new URL("moon.svg", appRoot).href);
+export function syncLocation(language: "en" | "es", title: string, description: string) {
+  if (!demo) return;
   const url = new URL(language === "es" ? "es/" : "./", appRoot);
   url.hash = location.hash;
   if (location.pathname !== url.pathname) history.replaceState(null, "", url);

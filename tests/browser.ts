@@ -44,7 +44,9 @@ try {
   page.on("console", (message) => {
     if (["warning", "error"].includes(message.type())) failures.push(message.text());
   });
-  page.on("requestfailed", (request) => failures.push(request.url()));
+  page.on("requestfailed", (request) =>
+    failures.push(`${request.url()} ${request.failure()?.errorText}`),
+  );
   page.on("response", (response) => {
     if (response.status() >= 400) failures.push(String(response.status()) + response.url());
   });
@@ -87,8 +89,16 @@ try {
   await button(en.light).click();
   await page.setViewportSize({ width: 820, height: 970 });
   await verify("tablet");
+  const favicon = page.locator('link[rel="icon"]');
+  const iconURL = await favicon.evaluate((link: HTMLLinkElement) => link.href);
   await button("ES").click();
+  await button(es.dark).waitFor();
+  assert.equal(await favicon.evaluate((link: HTMLLinkElement) => link.href), iconURL);
   await page.setViewportSize({ width: 375, height: 812 });
+  // Chromium refreshes the favicon on history.replaceState. Inspect the new page
+  // before navigating away, so the test itself cannot cancel that request.
+  await verify("spanish");
+  await page.waitForLoadState("networkidle");
   await page.reload();
   await button(es.dark).waitFor();
   await verify("mobile");
