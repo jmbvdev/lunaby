@@ -105,11 +105,16 @@ export async function inspect(page: Page, synthetic = false): Promise<Report> {
   );
 }
 
-export async function analyze(html: string, synthetic = false) {
+export async function analyze(html: string, synthetic = false, signal?: AbortSignal) {
+  signal?.throwIfAborted();
   const content = await prepare(html);
+  signal?.throwIfAborted();
   const browser = await launch();
+  const stop = () => void browser.close().catch(() => {});
+  signal?.addEventListener("abort", stop, { once: true });
   const timeout = setTimeout(() => void browser.close().catch(() => {}), 15000);
   try {
+    signal?.throwIfAborted();
     const context = await browser.newContext({
       offline: true,
       serviceWorkers: "block",
@@ -121,6 +126,7 @@ export async function analyze(html: string, synthetic = false) {
     return await inspect(page, synthetic);
   } finally {
     clearTimeout(timeout);
+    signal?.removeEventListener("abort", stop);
     await browser.close();
   }
 }

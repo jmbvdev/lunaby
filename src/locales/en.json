@@ -1,5 +1,6 @@
 {
-  "light":"Use light mode","dark":"Use dark mode",
+  "light": "Use light mode",
+  "dark": "Use dark mode",
   "evaluation": {
     "impact": [
       "Who might have a problem here?",
@@ -48,7 +49,7 @@
       "What is the impact and how do I test it?"
     ]
   },
-"meta": "Lunaby · Web accessibility audits",
+  "meta": "Lunaby · Web accessibility audits",
   "description": "See how one line of HTML changes an accessibility report. Compare two real axe-core scans without an account.",
   "skip": "Skip to report",
   "how": "How it works",
@@ -65,7 +66,7 @@
   "sample": "Interactive demo",
   "report": "Audit report",
   "original": "Before",
-  "compareFix":"See this fix in the second scan",
+  "compareFix": "See this fix in the second scan",
   "after": "After fix",
   "issues": "Issues",
   "passed": "Rules passed",
@@ -82,8 +83,8 @@
   "details": "What axe found (English)",
   "docs": "Rule reference",
   "cleared": "No longer detected",
-  "newIssues": "New",
-  "still": "Still present",
+  "newIssues": "New findings",
+  "still": "Still detected",
   "allClear": "No issues found in this copy of the page. Check the original with a keyboard and a screen reader.",
   "scope": "This audit covers static HTML and styles in the page. Automated tests alone can’t establish WCAG conformance.",
   "source": "Open sample page",
@@ -107,7 +108,7 @@
   "login": "We couldn’t verify your session. Sign in again.",
   "history": "My projects",
   "empty": "Your first saved audit will appear here.",
-  "recent": "Up to 8 recent audits, grouped by URL",
+  "recent": "Your audits are grouped by page, newest first.",
   "track": "Track issue",
   "tracked": "Tracking",
   "repeat": "Re-audit",
@@ -251,5 +252,29 @@
       "testing the page",
       "how do I know it works"
     ]
-  }
+  },
+  "background": "You can close this window. The audit will keep running.",
+  "more": "Load earlier audits",
+  "viewResult": "View the latest report",
+  "manualTitle": "What to check by hand",
+  "manualIntro": "These checks need your judgment. They aren’t counted as failures.",
+  "manualCart": "Read the visible label and compare it with the accessible name. For an icon button, check that its name describes the action.",
+  "manualContrast": "Check each text color against the lightest and darkest parts of its background.",
+  "manualDefault": "Inspect the element on the original page. Use the linked rule to check how it works with a keyboard and a screen reader.",
+  "limitedEvidence": "Live reports use positions in the offline copy. Text and attribute values are hidden.",
+  "affected": "Affected elements",
+  "changed": "Changed elements",
+  "removedPositions": "Positions no longer flagged",
+  "addedPositions": "New positions flagged",
+  "positionNote": "Positions refer to the scanned HTML. Moving elements can change their positions.",
+  "manualNames": {
+    "label-content-name-mismatch": "Visible label and accessible name",
+    "color-contrast": "Text contrast",
+    "input-button-name": "Input button without a name",
+    "target-size": "Small or closely spaced controls"
+  },
+  "retry": "Try again",
+  "waiting": "Connecting…",
+  "cancel": "Stop audit",
+  "cancelled": "Audit stopped. This attempt still counts toward your limit."
 }

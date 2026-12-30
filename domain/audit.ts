@@ -18,8 +18,13 @@ export type Report = {
 };
 export type Audit = { id: string; url: string; created: string; report: Report };
 export type Ticket = { id: string; cached: boolean };
-export type Job = { state: "running" } | { state: "failed" } | { state: "done"; audit: Audit };
-export type History = { audits: Audit[]; tracked: { url: string; rule: string }[] };
+export type Job =
+  | { state: "running" }
+  | { state: "cancelled" }
+  | { state: "failed" }
+  | { state: "done"; audit: Audit };
+export type Session = { enabled: boolean; signedIn: boolean; marker: string };
+export type History = { next?: string; audits: Audit[]; tracked: { url: string; rule: string }[] };
 export type Submission = { url: string; authorized: true; fresh: boolean };
 export const compare = (before: Report, after: Report) => {
   const previous = new Set(before.findings.map((f) => f.rule));
@@ -29,7 +34,11 @@ export const compare = (before: Report, after: Report) => {
     if (!prior) return [];
     const oldKeys = new Set(prior.positions ?? prior.elements.map((e) => e.selector));
     const newKeys = new Set(now.positions ?? now.elements.map((e) => e.selector));
-    const complete = oldKeys.size === prior.count && newKeys.size === now.count;
+    const complete =
+      !!prior.positions &&
+      !!now.positions &&
+      oldKeys.size === prior.count &&
+      newKeys.size === now.count;
     const removed = complete ? [...oldKeys].filter((k) => !newKeys.has(k)).length : null;
     const added = complete ? [...newKeys].filter((k) => !oldKeys.has(k)).length : null;
     if (now.count === prior.count && !removed && !added) return [];

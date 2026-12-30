@@ -12,7 +12,7 @@ const budget = new Budget(".data/budget.sqlite");
 const auth = accounts(origin);
 const jobs = new Jobs(
   budget,
-  async (url) => analyze(await fetchPage(url)),
+  async (url, signal) => analyze(await fetchPage(url, signal), false, signal),
   async (user, audit) => {
     if (!auth) throw Error("Accounts unavailable");
     await auth.save(user, audit);

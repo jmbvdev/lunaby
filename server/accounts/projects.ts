@@ -28,13 +28,24 @@ export function projects(pool: pg.Pool) {
           audit.report,
         ]);
       }),
-    history: (owner: string): Promise<History> =>
+    history: (owner: string, before?: string): Promise<History> =>
       scoped(owner, async (client) => {
-        const audits = await client.query(
-          "select id,url,created,report from lunaby.audits order by created desc limit 8",
+        const { rows } = await client.query<Audit>(
+          `select id,url,created,report from lunaby.audits
+          where $1::uuid is null or (created,id)<(select created,id from lunaby.audits where id=$1)
+          order by created desc,id desc limit 9`,
+          [before ?? null],
         );
-        const tracked = await client.query("select url,rule from lunaby.tracked limit 500");
-        return { audits: audits.rows, tracked: tracked.rows };
+        const audits = rows.slice(0, 8);
+        const tracked = await client.query(
+          "select url,rule from lunaby.tracked where url=any($1::text[])",
+          [audits.map((a) => a.url)],
+        );
+        return {
+          audits,
+          tracked: tracked.rows,
+          ...(rows.length > 8 ? { next: audits[7].id } : {}),
+        };
       }),
     track: (owner: string, id: string, rule: string, active: boolean) =>
       scoped(owner, async (client) => {

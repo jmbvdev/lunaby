@@ -2,11 +2,17 @@ import type { Audit, Job, Report, Submission, Ticket } from "../../domain/audit.
 import type { Budget } from "./budget.ts";
 import { target } from "../scanner/fetch.ts";
 
-type Entry = { owner: string; url: string; expires: number; job: Job };
+type Entry = {
+  controller?: AbortController;
+  owner: string;
+  url: string;
+  expires: number;
+  job: Job;
+};
 export class Jobs {
   private entries = new Map<string, Entry>();
   private budget: Budget;
-  private run: (url: string) => Promise<Report>;
+  private run: (url: string, signal: AbortSignal) => Promise<Report>;
   private save: (user: string, audit: Audit) => Promise<void>;
   constructor(budget: Budget, run: Jobs["run"], save: Jobs["save"]) {
     this.budget = budget;
@@ -45,16 +51,29 @@ export class Jobs {
     void this.execute(entry, id);
     return { id, cached: false };
   }
+  cancel(owner: string, id: string) {
+    const entry = this.entries.get(id);
+    if (!entry || entry.owner !== owner || !entry.controller) return false;
+    entry.controller.abort();
+    entry.job = { state: "cancelled" };
+    return true;
+  }
   private async execute(entry: Entry, id: string) {
+    const controller = new AbortController();
+    entry.controller = controller;
     try {
-      const report = await this.run(entry.url);
+      const report = await this.run(entry.url, controller.signal);
+      controller.signal.throwIfAborted();
+      // Once persistence starts, the job is committed and cancellation is too late.
+      entry.controller = undefined;
       if (Buffer.byteLength(JSON.stringify(report)) > 96000) throw Error("Report too large");
       const audit = { id, url: entry.url, created: new Date().toISOString(), report };
       if (!entry.owner.startsWith("guest:")) await this.save(entry.owner, audit);
       entry.job = { state: "done", audit };
     } catch {
-      entry.job = { state: "failed" };
+      entry.job = controller.signal.aborted ? { state: "cancelled" } : { state: "failed" };
     } finally {
+      entry.controller = undefined;
       try {
         this.budget.release(id);
       } catch {

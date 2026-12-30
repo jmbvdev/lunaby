@@ -1,5 +1,6 @@
 {
-  "light":"Usar modo claro","dark":"Usar modo oscuro",
+  "light": "Usar modo claro",
+  "dark": "Usar modo oscuro",
   "evaluation": {
     "impact": [
       "¿Qué impacto tiene en el usuario?",
@@ -48,7 +49,7 @@
       "¿Cuál es el impacto y cómo puedo probarlo?"
     ]
   },
-"meta": "Lunaby · Auditorías de accesibilidad web",
+  "meta": "Lunaby · Auditorías de accesibilidad web",
   "description": "Descubre cómo cambia un informe de accesibilidad al editar una línea de HTML. Compara dos análisis reales de axe-core sin registrarte.",
   "skip": "Ir al informe",
   "how": "Cómo funciona",
@@ -65,7 +66,7 @@
   "sample": "Demo interactiva",
   "report": "Informe de auditoría",
   "original": "Antes",
-  "compareFix":"Ver el cambio en el segundo análisis",
+  "compareFix": "Ver el cambio en el segundo análisis",
   "after": "Tras el cambio",
   "issues": "Problemas",
   "passed": "Reglas superadas",
@@ -81,9 +82,9 @@
   "verify": "Cómo comprobarlo",
   "details": "Resultado de axe (en inglés)",
   "docs": "Referencia de la regla",
-  "cleared": "Han desaparecido",
-  "newIssues": "Nuevos",
-  "still": "Persisten",
+  "cleared": "Ya no se detectan",
+  "newIssues": "Nuevos hallazgos",
+  "still": "Se siguen detectando",
   "allClear": "No se han detectado problemas en esta copia. Prueba la página original con el teclado y un lector de pantalla.",
   "scope": "El análisis cubre el HTML estático y los estilos incluidos en la página. Las pruebas automáticas por sí solas no garantizan el cumplimiento de las WCAG.",
   "source": "Abrir página de ejemplo",
@@ -107,7 +108,7 @@
   "login": "No hemos podido verificar tu sesión. Vuelve a iniciar sesión.",
   "history": "Mis proyectos",
   "empty": "Tu primera auditoría guardada aparecerá aquí.",
-  "recent": "Hasta 8 auditorías recientes, agrupadas por URL",
+  "recent": "Tus auditorías se agrupan por página, de la más reciente a la más antigua.",
   "track": "Seguir problema",
   "tracked": "En seguimiento",
   "repeat": "Volver a auditar",
@@ -251,5 +252,29 @@
       "pruebo con teclado",
       "quiero validar la solución"
     ]
-  }
+  },
+  "background": "Puedes cerrar esta ventana. El análisis seguirá en curso.",
+  "more": "Cargar auditorías anteriores",
+  "viewResult": "Ver el último informe",
+  "manualTitle": "Qué revisar manualmente",
+  "manualIntro": "Estas comprobaciones necesitan tu criterio. No cuentan como errores.",
+  "manualCart": "Compara la etiqueta visible con el nombre accesible. Si el botón solo tiene un icono, comprueba que el nombre describe la acción.",
+  "manualContrast": "Compara el color de cada texto con las zonas más claras y más oscuras del fondo.",
+  "manualDefault": "Inspecciona el elemento en la página original. Consulta la regla y comprueba su uso con teclado y lector de pantalla.",
+  "limitedEvidence": "Los informes usan posiciones de la copia sin conexión. Se ocultan los textos y los valores de los atributos.",
+  "affected": "Elementos afectados",
+  "changed": "Cambios en los elementos",
+  "removedPositions": "Posiciones sin el problema anterior",
+  "addedPositions": "Posiciones nuevas con el problema",
+  "positionNote": "Las posiciones corresponden al HTML analizado. Si mueves elementos, pueden cambiar.",
+  "manualNames": {
+    "label-content-name-mismatch": "Etiqueta visible y nombre accesible",
+    "color-contrast": "Contraste del texto",
+    "input-button-name": "Botón de formulario sin nombre",
+    "target-size": "Controles pequeños o demasiado juntos"
+  },
+  "retry": "Volver a intentar",
+  "waiting": "Conectando…",
+  "cancel": "Detener análisis",
+  "cancelled": "Análisis detenido. Este intento cuenta para tu límite."
 }
