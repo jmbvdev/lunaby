@@ -6,7 +6,7 @@ import { AuditDialog } from "./audits/AuditDialog.tsx";
 import { useProjects } from "./projects/useProjects.ts";
 import { ProjectHistory } from "./projects/ProjectHistory.tsx";
 import { Header } from "./landing/Header.tsx";
-import { demo, repo } from "./landing/config.ts";
+import { demo, repo, appRoot, syncLocation } from "./landing/config.ts";
 import { Hero, HowItWorks } from "./landing/Hero.tsx";
 import { useLocale, type Language } from "./locales/useLocale.ts";
 import before from "./demo/before.json";
@@ -34,6 +34,7 @@ export function App() {
   useEffect(() => {
     document.documentElement.lang = language;
     document.title = t.meta;
+    syncLocation(language, t.meta, t.description);
     document.querySelector('meta[name="description"]')?.setAttribute("content", t.description);
     try {
       localStorage.setItem("language", language);
@@ -147,7 +148,7 @@ function Workspace({ account, language }: { account: Account; language: Language
             <div className="note">
               {t.demoNote}{" "}
               <a
-                href={stage ? "./samples/after.html" : "./samples/before.html"}
+                href={new URL(stage ? "samples/after.html" : "samples/before.html", appRoot).href}
                 target="_blank"
                 rel="noreferrer"
               >

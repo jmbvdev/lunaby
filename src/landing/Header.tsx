@@ -1,6 +1,6 @@
 import { useLocale, type Language } from "../locales/useLocale.ts";
 import type { Account } from "../accounts/useSession.ts";
-import { repo } from "./config.ts";
+import { repo, appRoot } from "./config.ts";
 export function Header({
   account,
   light,
@@ -24,7 +24,7 @@ export function Header({
       <header>
         <div className="wrap">
           <a href="#top" className="brand">
-            <img src="./moon.svg" width="38" height="38" alt="" />
+            <img src={new URL("moon.svg", appRoot).href} width="38" height="38" alt="" />
             Lunaby
           </a>
           <nav>

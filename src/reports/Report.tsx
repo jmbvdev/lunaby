@@ -27,8 +27,8 @@ export function Report({ report, previous, sample, compareFix, tracking, toggle 
       {previous && <Comparison previous={previous} report={report} sample={sample} />}
       <div className="metrics">
         {[
-          [t.issues, report.findings.length],
-          [t.passed, report.passed],
+          [report.findings.length === 1 ? t.issue : t.issues, report.findings.length],
+          [report.passed === 1 ? t.onePass : t.passed, report.passed],
           [t.review, report.review],
         ].map(([label, count]) => (
           <div key={label}>

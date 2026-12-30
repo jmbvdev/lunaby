@@ -92,6 +92,22 @@ try {
   await page.reload();
   await button(es.dark).waitFor();
   await verify("mobile");
+  if (demo) {
+    assert.ok(new URL(page.url()).pathname.endsWith("/es/"));
+    const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
+    assert.equal(canonical, "https://jmbvdev.github.io/lunaby/es/");
+    assert.equal(await page.locator("link[hreflang]").count(), 3);
+    const document = await page.request.get(page.url());
+    const html = await document.text();
+    assert.match(html, /<html lang="es">/);
+    assert.ok(html.includes(es.meta) && html.includes(es.description));
+    assert.equal(
+      await page
+        .locator(".brand img")
+        .evaluate((image: HTMLImageElement) => image.naturalWidth > 0),
+      true,
+    );
+  }
   await button(es.dark).click();
   await page.setViewportSize({ width: 320, height: 710 });
   await verify("small");

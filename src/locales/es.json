@@ -82,9 +82,9 @@
   "verify": "Cómo comprobarlo",
   "details": "Resultado de axe (en inglés)",
   "docs": "Referencia de la regla",
-  "cleared": "Ya no se detectan",
-  "newIssues": "Nuevos hallazgos",
-  "still": "Se siguen detectando",
+  "cleared": "problemas que ya no se detectan",
+  "newIssues": "problemas nuevos",
+  "still": "problemas pendientes",
   "allClear": "No se han detectado problemas en esta copia. Prueba la página original con el teclado y un lector de pantalla.",
   "scope": "El análisis cubre el HTML estático y los estilos incluidos en la página. Las pruebas automáticas por sí solas no garantizan el cumplimiento de las WCAG.",
   "source": "Abrir página de ejemplo",
@@ -276,5 +276,10 @@
   "retry": "Volver a intentar",
   "waiting": "Conectando…",
   "cancel": "Detener análisis",
-  "cancelled": "Análisis detenido. Este intento cuenta para tu límite."
+  "cancelled": "Análisis detenido. Este intento cuenta para tu límite.",
+  "clearedOne": "problema que ya no se detecta",
+  "newIssue": "problema nuevo",
+  "stillOne": "problema pendiente",
+  "issue": "Problema",
+  "onePass": "Regla superada"
 }

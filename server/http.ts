@@ -61,9 +61,12 @@ export function app(
       const url = new URL(req.url ?? "/", origin);
       const path = url.pathname;
       if (!post && !path.startsWith("/api/")) {
-        const file = path === "/" ? "/index.html" : path;
+        const file = path === "/" || path === "/es/" ? `${path}index.html` : path;
         const type = mime[extname(file)];
-        if (!type || !/^\/(index\.html|[a-z-]+\.svg|(?:assets|samples)\/[\w.-]+)$/.test(file))
+        if (
+          !type ||
+          !/^\/((?:es\/)?index\.html|[a-z-]+\.svg|(?:assets|samples)\/[\w.-]+)$/.test(file)
+        )
           return send(404, "missing");
         const content = await readFile(`dist${file}`).catch(() => null);
         if (!content) return send(404, "missing");

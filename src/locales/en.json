@@ -82,9 +82,9 @@
   "verify": "How to verify",
   "details": "What axe found (English)",
   "docs": "Rule reference",
-  "cleared": "No longer detected",
-  "newIssues": "New findings",
-  "still": "Still detected",
+  "cleared": "issues no longer detected",
+  "newIssues": "new issues",
+  "still": "issues remain",
   "allClear": "No issues found in this copy of the page. Check the original with a keyboard and a screen reader.",
   "scope": "This audit covers static HTML and styles in the page. Automated tests alone can’t establish WCAG conformance.",
   "source": "Open sample page",
@@ -276,5 +276,10 @@
   "retry": "Try again",
   "waiting": "Connecting…",
   "cancel": "Stop audit",
-  "cancelled": "Audit stopped. This attempt still counts toward your limit."
+  "cancelled": "Audit stopped. This attempt still counts toward your limit.",
+  "clearedOne": "issue no longer detected",
+  "newIssue": "new issue",
+  "stillOne": "issue remains",
+  "issue": "Issue",
+  "onePass": "Rule passed"
 }

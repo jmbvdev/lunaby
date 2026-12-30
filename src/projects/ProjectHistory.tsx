@@ -25,7 +25,7 @@ export function ProjectHistory({
             .map((a) => (
               <button type="button" key={a.id} onClick={() => select(a)}>
                 {new Date(a.created).toLocaleString(language)} · {a.report.findings.length}{" "}
-                {t.issues}
+                {a.report.findings.length === 1 ? t.issue : t.issues}
               </button>
             ))}
           {history.tracked

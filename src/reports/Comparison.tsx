@@ -18,13 +18,13 @@ export function Comparison({
       <ul>
         {(
           [
-            [t.cleared, diff.cleared],
-            [t.newIssues, diff.added],
-            [t.still, diff.recurring],
+            [diff.cleared.length === 1 ? t.clearedOne : t.cleared, diff.cleared],
+            [diff.added.length === 1 ? t.newIssue : t.newIssues, diff.added],
+            [diff.recurring.length === 1 ? t.stillOne : t.still, diff.recurring],
           ] as const
         ).map(([label, ids]) => (
           <li key={String(label)}>
-            {label} <b>{ids.length}</b>
+            <b>{ids.length}</b> {label}
           </li>
         ))}
       </ul>
