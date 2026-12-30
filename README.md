@@ -10,7 +10,7 @@ Lunaby connects an axe-core rule to a piece of HTML, an explanation and a way to
 
 1. **0:00–0:25** Open the demo and select Orbit Supply. The original scan has five failing rules. Open the critical button finding and inspect `#cart`. The cart icon is hidden from the accessibility tree.
 2. **0:25–0:55** Ask “Who does this affect?” and “How can I test this?”. The on-device classifier chooses reviewed guidance for that finding. Compare it with the original axe evidence.
-3. **0:55–1:25** Inspect the change to `<button id="cart" aria-label="View cart">`. The link below the snippet opens the second saved scan. Four rules remain. The change addresses the button name only.
+3. **0:55–1:25** Inspect the change to `<button id="cart" aria-label="View cart">`. The link below the snippet opens the second saved scan. Four rules remain. The change addresses the button name only. Open the manual review and compare the cart icon with its accessible name. An incomplete rule still needs a human decision.
 4. **1:25–2:00** Reproduce the comparison with `npm run samples`. To test your own fix, run the local app, submit an authorized page, change the HTML on that site and select **Re-audit**. Use the keyboard and a screen reader to verify the interaction.
 
 The demo requires no account, automation or inference to browse. Only submitting a question runs classification. The sample pages contain deliberate accessibility defects. Never use a clean report as a WCAG certificate.
@@ -49,9 +49,9 @@ src/App.tsx → src/audits/api.ts → server/http.ts → server/audits/jobs.ts
 domain/audit.ts → shared data types and rule comparison, no I/O
 ```
 
-The root React component composes sessions, locale, theme and report selection. Feature modules own network calls, evidence, question classification and translations. The server separates HTTP policy, admission, scanning and storage. The typed domain has no React, database or browser imports. The scanner can be exercised independently of authentication and quotas. Tests in `tests/` cross these boundaries using synthetic data.
+The React root owns locale and theme. Account changes remount the workspace to clear private state. Accounts, projects, audits, reports and landing features own their state and presentation. The server separates HTTP policy, admission, scanning and storage. The typed domain has no React, database or browser imports. Tests in `tests/` cross these boundaries using synthetic data.
 
-An exact normalized page URL identifies a project for its owner. A report records a timestamp, engine version, rule impacts, help links, counts and at most five affected elements per rule. The history view shows the latest eight reports across projects. A tracked issue is keyed by owner, URL and rule ID. Comparison counts added, recurring and no-longer-detected **rules**. A change to one of several affected nodes can leave the same rule present.
+The normalized URL identifies a project for its owner. Load older pages of eight reports to include earlier projects and comparisons. A tracked issue is keyed by owner, URL and rule ID. Comparison shows rule changes and affected element counts. For up to 100 nodes per rule, it also compares numeric DOM positions. Reordering elements can change their positions. Larger or legacy reports fall back to counts. The inspector shows up to five examples per rule, including incomplete checks when the report provides them.
 
 ## API
 
@@ -59,24 +59,27 @@ See [domain/audit.ts](domain/audit.ts) for `Submission`, `Ticket`, `Job`, `Audit
 
 | Route | Request | Result |
 | --- | --- | --- |
-| GET /api/session | — | `{ enabled, signedIn }` |
+| GET /api/session | — | `{ enabled, signedIn, marker }` |
 | POST /api/login | `{}` | GitHub authorization URL |
 | GET /api/callback | one-time code and cookie | Redirect to local UI |
 | POST /api/logout | `{}` | Invalidate local session |
 | POST /api/audits | `{ url, authorized: true, fresh: boolean }` | 202 with `{ id, cached }` |
-| GET /api/audits/:id | Matching owner cookie | Running, failed or done with an audit |
-| GET /api/history | Signed in | Own audits and tracked rules |
+| GET /api/audits/:id | Matching owner cookie | Running, cancelled, failed or done with an audit |
+| GET /api/history | Signed in, optional `?before=<id>` | Own audits, tracked rules and optional next cursor |
 | POST /api/track | `{ id, rule, active }` | Update a finding from an owned audit |
+| POST /api/cancel | `{ id }` | Whether the owner stopped a running audit before persistence |
+
+Authenticated requests after sign-in must echo the session marker in `X-Lunaby-Session`. The HttpOnly cookie remains the credential. An expired or replaced session returns 401 before a new scan can consume guest capacity. Closing the dialog leaves the job running. Stopping a job keeps the reservation, interrupts fetching or closes the browser and prevents saving the result. DNS, parser and browser startup may finish before the stop takes effect.
 
 Invalid input returns 400, unauthenticated access 401, wrong origin 403, missing jobs 404, limits 429 and unavailable dependencies 503. Jobs are asynchronous and in memory. Restarting loses running jobs and cache. Failed attempts consume capacity.
 
 ## Safety and scope
 
 - Submit only non-sensitive pages you have permission to test. No crawling. Only standard HTTPS hostnames with public IPv4 addresses are accepted. Credentials, query strings, fragments, redirects, compressed responses and non-HTML responses are rejected. The resolved address is checked and pinned to the TLS request. One request carries no user cookies. The destination sees the server’s outgoing IP.
-- Responses are capped at 384 KiB. DNS and HTTP timeouts are 3 and 6 seconds. A separate parsing worker has a 2-second timeout and a 64 MiB old-generation limit. The snapshot rejects over 2,500 nodes or depth 60. Scripts, frames, form values and external resources are removed or blocked. A fresh sandboxed Chrome context is offline with requests blocked. Browser launch and inspection have separate 10 and 15 second timeouts.
-- axe runs A/AA tags through WCAG 2.2 at 1280 × 800. External CSS, JavaScript-rendered content, SVG, iframes, live interactions and assistive technology behavior are outside this snapshot. Stripping resources can change layout, visibility and contrast. Incomplete checks need manual review. Counts are rule counts.
+- Responses are capped at 384 KiB. DNS and HTTP timeouts are 3 and 6 seconds. A separate parsing worker has a 2-second timeout and a 64 MiB old-generation limit. The snapshot rejects over 2,500 nodes or depth 60. Scripts, frames, editable field values and external resources are removed or blocked. Button values and a restricted subset of SVG labels and geometry stay in the offline analysis. A fresh sandboxed Chrome context is offline with requests blocked. Browser launch and inspection have separate 10 and 15 second timeouts.
+- axe runs A/AA tags through WCAG 2.2 at 1280 × 800. External CSS, JavaScript-rendered content, full SVG rendering, iframes, live interactions and assistive technology behavior are outside this snapshot. Stripping resources can change layout, visibility and contrast. Incomplete checks need manual review. Counts are rule counts.
 - Never expose the loopback server through a tunnel. A public scanner would also need network egress enforcement, hard process limits, a verified trusted proxy and durable distributed admission. An authorization checkbox records the user's assertion in the request only. It cannot prove ownership.
-- Guest reports are accessible for five minutes under a random visitor cookie. Expired cache entries are pruned on the next submission. The guest quota stores a keyed address digest, never the raw address. Local users share the loopback allowance. Member reports include public URLs, selectors and HTML excerpts. They remain in PostgreSQL until removed by the project owner. Deleting a Supabase user cascades to their reports and tracking records. No telemetry or page contents are sent to a model.
+- Guest reports are accessible for five minutes under a random visitor cookie. Expired cache entries are pruned on the next submission. The guest quota stores a keyed address digest, never the raw address. Local users share the loopback allowance. Member reports retain public URLs. Keep secrets out of URL paths. New scans store numeric selectors, structural HTML with masked attributes and axe rule descriptions. Only the trusted sample generator retains verbatim evidence. Earlier stored reports are unchanged. They remain in PostgreSQL until removed by the project owner. Deleting a Supabase user cascades to their reports and tracking records. No telemetry or page contents are sent to a model.
 - The API role uses transaction-local owner context and RLS. Only server-verified session identities set it. Keep the connection string private. The role itself is trusted to set that context. Never distribute it. Back up the private schema and quota file before maintenance.
 
 ## Costs and admission
@@ -96,11 +99,11 @@ Free plans can change. Recheck terms and quotas before connecting a provider. Th
 
 The small local multinomial naive Bayes model classifies a question into impact, fix or verification. It uses bilingual training phrases, additive smoothing and an abstention margin. Only the selected rule ID and validated topic select reviewed copy. Five sample rules have specific guidance. Other rules use general advice and the original axe reference. Raw evidence stays in English. Ambiguous or unknown vocabulary falls back to topic buttons. The classifier cannot add findings, execute instructions or generate patches. It does not understand arbitrary questions.
 
-`tests/model.test.ts` checks matching locale structures, six short held-out questions, leave-one-out cases, unsupported input and abstention. These fixtures are regression tests. They do not estimate real-world accuracy.
+`tests/model.test.ts` checks matching locale structures, 60 held-out questions across both languages, leave-one-out cases, unsupported input and abstention. These fixtures are regression tests. They do not estimate real-world accuracy.
 
 ## Verification and release
 
 - `npm run check` runs Biome, TypeScript, unit and integration tests and a production build.
 - `npm run e2e` exercises the production UI with synthetic server responses. `npm run build:demo` followed by `npm run e2e -- --demo` verifies the static version. Isolated Chrome sessions cover keyboard navigation, locale and theme persistence, comparison, questions, dialogs, overflow, axe, console, CDP Issues and network failures. Screenshots stay in ignored `test-results/`.
 - CI adds a fresh PostgreSQL 17 service. `CI_POSTGRES=1` is reserved for that disposable database. Do not point the schema test at persistent data.
-- The workflow verifies PRs and publishes only `dist/` from the demo build on main. No server credentials are required by CI. Recovery uses a reviewed revert and a fresh green run. Keep the last working Pages deployment if checks fail.
+- The workflow verifies PRs and publishes only `dist/` from the demo build on main. No server credentials are required by CI. Recovery uses a reviewed revert and a fresh green run. Keep the last working Pages deployment if checks fail. The static build emits a [Spanish page](https://jmbvdev.github.io/lunaby/es/), reciprocal language links and a sitemap. The sample fixtures are excluded from indexing.
